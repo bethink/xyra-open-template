@@ -26,48 +26,43 @@ export default function FundsTransferModal({ isOpen, onClose, initialTab = 'depo
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
-            <div className="w-[480px] rounded-xl shadow-2xl flex flex-col overflow-hidden" style={{ backgroundColor: 'var(--brand-bg-secondary)', border: '1px solid var(--brand-border)' }}>
+            <div className="w-[480px] rounded-xl shadow-2xl flex flex-col overflow-hidden bg-brand-bg-secondary border border-brand-border">
 
                 {/* Header */}
-                <div className="flex items-center justify-between px-6 py-4" style={{ borderBottom: '1px solid var(--brand-border)' }}>
-                    <h2 className="text-base font-bold" style={{ color: 'var(--brand-text-primary)' }}>Funds transfer</h2>
-                    <button onClick={onClose} className="transition-colors" style={{ color: 'var(--brand-text-secondary)', cursor: 'pointer' }}>
+                <div className="flex items-center justify-between px-6 py-4 border-b border-brand-border">
+                    <h2 className="text-base font-bold text-brand-text-primary">Funds transfer</h2>
+                    <button onClick={onClose} className="text-brand-text-secondary transition-colors cursor-pointer">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
 
                 {/* Info Box */}
-                <div className="px-6 py-4" style={{ backgroundColor: 'var(--brand-bg)', borderBottom: '1px solid var(--brand-border)' }}>
-                    <p className="leading-snug" style={{ fontSize: '0.6875rem', color: 'var(--brand-text-secondary)' }}>
+                <div className="px-6 py-4 bg-brand-bg border-b border-brand-border">
+                    <p className="text-xs text-brand-text-secondary leading-snug">
                         Just getting started? Deposit a small amount to safely experience how perpetual trading works.
                     </p>
                 </div>
 
                 {/* Tabs */}
-                <div style={{ borderBottom: '1px solid var(--brand-border)' }}>
+                <div className="border-b border-brand-border flex">
                     <button
                         onClick={() => setActiveTab('deposit')}
-                        className="flex-1 py-3 font-bold relative transition-colors"
-                        style={{ 
-                            fontSize: 'var(--brand-font-size-sm)',
-                            color: activeTab === 'deposit' ? 'var(--brand-text-primary)' : 'var(--brand-text-secondary)',
-                            cursor: 'pointer',
-                            borderBottom: activeTab === 'deposit' ? '2px solid var(--brand-accent-cyan)' : 'none'
-                        }}
+                        className={`flex-1 py-3 text-sm font-bold relative transition-colors cursor-pointer ${activeTab === 'deposit' ? 'text-brand-text-primary' : 'text-brand-text-secondary'
+                            }`}
                     >
                         Deposit
                         {activeTab === 'deposit' && (
-                            <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#3dd2e5]" />
+                            <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand-accent-cyan" />
                         )}
                     </button>
                     <button
                         onClick={() => setActiveTab('withdraw')}
-                        className={`flex-1 py-3 text-sm font-bold relative transition-colors ${activeTab === 'withdraw' ? 'text-white' : 'text-[#848E9C] hover:text-[#EAECEF]'
+                        className={`flex-1 py-3 text-sm font-bold relative transition-colors cursor-pointer ${activeTab === 'withdraw' ? 'text-brand-text-primary' : 'text-brand-text-secondary hover:text-brand-text-primary'
                             }`}
                     >
                         Withdraw
                         {activeTab === 'withdraw' && (
-                            <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#3dd2e5]" />
+                            <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand-accent-cyan" />
                         )}
                     </button>
                 </div>
@@ -76,64 +71,64 @@ export default function FundsTransferModal({ isOpen, onClose, initialTab = 'depo
                 <div className="p-6 space-y-5">
 
                     {/* Back Link */}
-                    <div className="flex items-center gap-2 text-[#3dd2e5] cursor-pointer hover:underline mb-2">
+                    <div className="flex items-center gap-2 text-brand-accent-cyan cursor-pointer hover:underline mb-2">
                         <ArrowLeft className="w-3.5 h-3.5" />
                         <span className="text-xs font-bold">Wallet & Profiles</span>
                     </div>
 
                     {/* From/To Account */}
                     <div>
-                        <label className="block text-[11px] text-[#848E9C] mb-2">
+                        <label className="block text-[11px] text-brand-text-secondary mb-2">
                             {isDeposit ? 'Deposit to' : 'Withdraw to'}
                         </label>
-                        <div className="h-12 bg-[#0B0E11] border border-[#2B3139] rounded-lg flex items-center justify-between px-4">
-                            <span className="text-sm font-bold text-white">Trading Account</span>
-                            <span className="text-xs text-[#848E9C]">0.00 USDT</span>
+                        <div className="h-12 bg-brand-input border border-brand-border-light rounded-lg flex items-center justify-between px-4">
+                            <span className="text-sm font-bold text-brand-text-primary">Trading Account</span>
+                            <span className="text-xs text-brand-text-secondary">0.00 USDT</span>
                         </div>
                     </div>
 
                     {/* Chain & Token */}
                     <div>
-                        <label className="block text-[11px] text-[#848E9C] mb-2">
+                        <label className="block text-xs text-brand-text-secondary mb-2">
                             Chain & Token
                         </label>
-                        <div className="h-12 bg-[#0B0E11] border border-[#2B3139] rounded-lg flex items-center gap-3 px-4">
-                            <div className="w-5 h-5 rounded-full bg-[#26A17B] flex items-center justify-center text-white text-[10px] font-bold">T</div>
-                            <span className="text-sm font-bold text-white">USDT (Aptos)</span>
+                        <div className="h-12 bg-brand-input border border-brand-border-light rounded-lg flex items-center gap-3 px-4">
+                            <div className="w-5 h-5 rounded-full flex items-center justify-center text-white text-2xs font-bold bg-[#26A17B]">T</div>
+                            <span className="text-sm font-bold text-brand-text-primary">USDT (Aptos)</span>
                         </div>
                     </div>
 
                     {/* Amount Input */}
                     <div>
-                        <label className="block text-[11px] text-[#848E9C] mb-2">
+                        <label className="block text-xs text-brand-text-secondary mb-2">
                             {isDeposit ? 'Deposit (USDT)' : 'Withdraw (USDT)'}
                         </label>
-                        <div className="h-12 bg-[#0B0E11] border border-[#2B3139] rounded-lg flex items-center justify-between px-4 focus-within:border-[#3dd2e5] transition-colors">
+                        <div className="h-12 bg-brand-input border border-brand-border-light rounded-lg flex items-center justify-between px-4 transition-colors">
                             <input
                                 type="text"
                                 value={amount}
                                 onChange={(e) => setAmount(e.target.value)}
                                 placeholder="0.00"
-                                className="bg-transparent text-white font-mono text-base focus:outline-none w-full placeholder-[#474D57]"
+                                className="bg-transparent text-brand-text-primary font-mono text-base focus:outline-none w-full placeholder:text-brand-text-muted"
                             />
                             <div className="flex items-center gap-2">
                                 {['25%', '50%', '75%', 'Max'].map((pct) => (
                                     <button
                                         key={pct}
-                                        className="text-[10px] font-bold text-[#3dd2e5] hover:text-white transition-colors"
+                                        className="text-2xs font-bold text-brand-accent-cyan hover:text-white transition-colors"
                                     >
                                         {pct}
                                     </button>
                                 ))}
                             </div>
                         </div>
-                        <p className="mt-2 text-[10px] text-[#848E9C]">
+                        <p className="mt-2 text-2xs text-brand-text-secondary">
                             from Wallet ( 0.00 USDT )
                         </p>
                     </div>
 
                     {/* Action Button */}
-                    <button className="w-full h-12 bg-[#0B0E11] border border-[#3dd2e5] rounded-xl text-white font-bold text-sm hover:bg-[#3dd2e5] hover:text-black transition-all shadow-[0_0_10px_rgba(61,210,229,0.1)] hover:shadow-[0_0_20px_rgba(61,210,229,0.3)] mt-2">
+                    <button className="w-full h-12 bg-brand-input border border-brand-accent-cyan rounded-xl text-brand-text-primary font-bold text-sm transition-all mt-2 shadow-[0_0_10px_rgba(61,210,229,0.1)]">
                         {isDeposit ? 'Deposit' : 'Withdraw'}
                     </button>
 

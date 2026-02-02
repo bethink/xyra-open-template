@@ -11,7 +11,7 @@ interface TradeFormProps {
 }
 
 export default function TradeForm({ defaultPair = 'BTC-PERP' }: TradeFormProps) {
-  const userAddress = process.env.NEXT_PUBLIC_XYRA_USER_ADDRESS;
+  const userAddress = process.env.NEXT_PUBLIC_XYRA_USER_ADDRESS || '0x5433fda6bbc1f99d6886a3c615c876184fd2ae88b868aaf3a48b540395facbd1';
   const { marketData, accountInfo, positions, loading, error, refresh } = useMarketData(
     defaultPair,
     userAddress || null
@@ -152,11 +152,10 @@ export default function TradeForm({ defaultPair = 'BTC-PERP' }: TradeFormProps) 
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`flex-1 py-3 text-sm font-medium transition ${
-              tab === t
+            className={`flex-1 py-3 text-sm font-medium transition ${tab === t
                 ? 'border-b-2 border-[#3dd2e5] text-[#3dd2e5]'
                 : 'text-[#848E9C] hover:text-white'
-            }`}
+              }`}
           >
             {t}
           </button>
@@ -169,11 +168,10 @@ export default function TradeForm({ defaultPair = 'BTC-PERP' }: TradeFormProps) 
           <button
             key={m}
             onClick={() => setMode(m)}
-            className={`flex-1 py-2 text-sm rounded transition ${
-              mode === m
+            className={`flex-1 py-2 text-sm rounded transition ${mode === m
                 ? 'bg-[#627EEA] text-white'
                 : 'bg-[#1E2329] text-[#848E9C] hover:bg-[#2B3139]'
-            }`}
+              }`}
           >
             {m.charAt(0).toUpperCase() + m.slice(1)}
           </button>
@@ -201,13 +199,12 @@ export default function TradeForm({ defaultPair = 'BTC-PERP' }: TradeFormProps) 
             <button
               key={s}
               onClick={() => setSide(s as 'long' | 'short')}
-              className={`flex-1 py-3 rounded font-semibold transition ${
-                side === s
+              className={`flex-1 py-3 rounded font-semibold transition ${side === s
                   ? s === 'long'
                     ? 'bg-[#0ECB81] text-black'
                     : 'bg-[#F6465D] text-white'
                   : 'bg-[#1E2329] text-[#848E9C] border border-[#2B3139]'
-              }`}
+                }`}
             >
               {s === 'long' ? '↑ Long' : '↓ Short'}
             </button>
@@ -317,9 +314,8 @@ export default function TradeForm({ defaultPair = 'BTC-PERP' }: TradeFormProps) 
         {/* Message */}
         {message && (
           <div
-            className={`text-sm p-2 rounded text-center ${
-              message.includes('✓') ? 'bg-[#0ECB81] bg-opacity-20 text-[#0ECB81]' : 'bg-[#F6465D] bg-opacity-20 text-[#F6465D]'
-            }`}
+            className={`text-sm p-2 rounded text-center ${message.includes('✓') ? 'bg-[#0ECB81] bg-opacity-20 text-[#0ECB81]' : 'bg-[#F6465D] bg-opacity-20 text-[#F6465D]'
+              }`}
           >
             {message}
           </div>

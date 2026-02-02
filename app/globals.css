@@ -133,19 +133,26 @@
 
 /* Exchange Design Tokens - Decentralized Perpetual Futures */
 :root {
-  /* Brand Colors - Dark Theme */
-  --brand-bg: #0B0E11;
-  --brand-bg-secondary: #1E2329;
-  --brand-bg-tertiary: #121618;
-  --brand-border: #1E2026;
-  --brand-border-light: #2B3139;
+  /* Brand Colors - Light Theme (Default) */
+  --brand-bg: #FFFFFF;
+  --brand-bg-secondary: #F5F5F5;
+  --brand-bg-tertiary: #FAFAFA;
+  --brand-bg-black: #F8F8F8;
+  --brand-bg-dark: #EFEFEF;
+  --brand-bg-input: #FFFFFF;
+  --brand-bg-hover: #E8E8E8;
+  --brand-bg-overlay: rgba(0, 0, 0, 0.5);
+  --brand-bg-modal: #FFFFFF;
 
-  /* Text Colors */
-  --brand-text-primary: #FFFFFF;
-  --brand-text-secondary: #848E9C;
-  --brand-text-tertiary: #5E6673;
+  --brand-border: #E5E5E5;
+  --brand-border-light: #F0F0F0;
 
-  /* Accent Colors */
+  --brand-text-primary: #1E1E1E;
+  --brand-text-secondary: #5E6673;
+  --brand-text-tertiary: #848E9C;
+  --brand-text-muted: #B7BEC7;
+
+  /* Accent Colors (same across themes) */
   --brand-accent-cyan: #3dd2e5;
   --brand-accent-green: #0ECB81;
   --brand-accent-red: #F6465D;
@@ -153,19 +160,27 @@
   --brand-accent-blue: #627EEA;
   --brand-accent-lime: #14F195;
 
-  /* Typography Sizes (rem-based) */
-  --brand-font-size-xs: 0.625rem;
+  /* Typography Sizes (rem-based) - Comprehensive Scale */
+  --brand-font-size-2xs: 0.625rem;
   /* 10px */
+  --brand-font-size-xs: 0.6875rem;
+  /* 11px */
   --brand-font-size-sm: 0.75rem;
   /* 12px */
-  --brand-font-size-md: 0.875rem;
+  --brand-font-size-md: 0.8125rem;
+  /* 13px */
+  --brand-font-size-base: 0.875rem;
   /* 14px */
-  --brand-font-size-lg: 1rem;
+  --brand-font-size-lg: 0.9375rem;
+  /* 15px */
+  --brand-font-size-xl: 1rem;
   /* 16px */
-  --brand-font-size-xl: 1.125rem;
+  --brand-font-size-2xl: 1.125rem;
   /* 18px */
-  --brand-font-size-2xl: 1.25rem;
+  --brand-font-size-3xl: 1.25rem;
   /* 20px */
+  --brand-font-size-4xl: 1.5rem;
+  /* 24px */
 
   /* Spacing (rem-based) */
   --brand-size-xs: 0.25rem;
@@ -181,7 +196,9 @@
   --brand-size-2xl: 2.5rem;
   /* 40px */
 
-  /* Border Radius */
+  /* Border Radius - Complete Scale */
+  --brand-radius-xs: 0.25rem;
+  /* 4px */
   --brand-radius-sm: 0.375rem;
   /* 6px */
   --brand-radius-md: 0.5rem;
@@ -190,6 +207,32 @@
   /* 12px */
   --brand-radius-xl: 1rem;
   /* 16px */
+  --brand-radius-full: 9999px;
+  /* fully rounded */
+}
+
+/* Dark Theme Overrides */
+.dark {
+  /* Brand Colors - Dark Theme */
+  --brand-bg: #0B0E11;
+  --brand-bg-secondary: #1E2329;
+  --brand-bg-tertiary: #121618;
+  --brand-bg-black: #0B0E11;
+  --brand-bg-dark: #1E2329;
+  --brand-bg-input: #0B0E11;
+  --brand-bg-hover: #2B3139;
+  --brand-bg-overlay: rgba(0, 0, 0, 0.5);
+  --brand-bg-modal: #1E2329;
+
+  --brand-border: #1E2026;
+  --brand-border-light: #2B3139;
+
+  --brand-text-primary: #FFFFFF;
+  --brand-text-secondary: #848E9C;
+  --brand-text-tertiary: #5E6673;
+  --brand-text-muted: #474D57;
+
+  /* Accent colors remain the same across themes */
 }
 
 /* Tailwind color mappings for brand tokens */
@@ -274,4 +317,169 @@
 
 .border-brand-border {
   border-color: var(--brand-border);
+}
+
+/* ==============================================
+   UTILITY CLASSES - Font Sizes (rem-based)
+   ============================================== */
+.text-2xs {
+  font-size: var(--brand-font-size-2xs);
+  /* 10px */
+}
+
+.text-xs {
+  font-size: var(--brand-font-size-xs);
+  /* 11px */
+}
+
+.text-sm {
+  font-size: var(--brand-font-size-sm);
+  /* 12px */
+}
+
+.text-md {
+  font-size: var(--brand-font-size-md);
+  /* 13px */
+}
+
+.text-base {
+  font-size: var(--brand-font-size-base);
+  /* 14px */
+}
+
+.text-lg {
+  font-size: var(--brand-font-size-lg);
+  /* 15px */
+}
+
+.text-xl {
+  font-size: var(--brand-font-size-xl);
+  /* 16px */
+}
+
+.text-2xl {
+  font-size: var(--brand-font-size-2xl);
+  /* 18px */
+}
+
+.text-3xl {
+  font-size: var(--brand-font-size-3xl);
+  /* 20px */
+}
+
+.text-4xl {
+  font-size: var(--brand-font-size-4xl);
+  /* 24px */
+}
+
+/* ==============================================
+   UTILITY CLASSES - Background Colors
+   ============================================== */
+.bg-brand-black {
+  background-color: var(--brand-bg-black);
+}
+
+.bg-brand-dark {
+  background-color: var(--brand-bg-dark);
+}
+
+.bg-brand-input {
+  background-color: var(--brand-bg-input);
+}
+
+.bg-brand-modal {
+  background-color: var(--brand-bg-modal);
+}
+
+.bg-brand-hover:hover {
+  background-color: var(--brand-bg-hover);
+}
+
+/* ==============================================
+   UTILITY CLASSES - Border Radius
+   ============================================== */
+.rounded-xs {
+  border-radius: var(--brand-radius-xs);
+}
+
+.rounded-sm {
+  border-radius: var(--brand-radius-sm);
+}
+
+.rounded-md {
+  border-radius: var(--brand-radius-md);
+}
+
+.rounded-lg {
+  border-radius: var(--brand-radius-lg);
+}
+
+.rounded-xl {
+  border-radius: var(--brand-radius-xl);
+}
+
+.rounded-full {
+  border-radius: var(--brand-radius-full);
+}
+
+/* ==============================================
+   UTILITY CLASSES - Border Colors
+   ============================================== */
+.border-brand-border-light {
+  border-color: var(--brand-border-light);
+}
+
+.border-brand-accent-cyan {
+  border-color: var(--brand-accent-cyan);
+}
+
+.border-brand-accent-red {
+  border-color: var(--brand-accent-red);
+}
+
+.border-brand-accent-green {
+  border-color: var(--brand-accent-green);
+}
+
+/* ==============================================
+   UTILITY CLASSES - Text Colors
+   ============================================== */
+.text-brand-text-primary {
+  color: var(--brand-text-primary);
+}
+
+.text-brand-text-secondary {
+  color: var(--brand-text-secondary);
+}
+
+.text-brand-text-tertiary {
+  color: var(--brand-text-tertiary);
+}
+
+.text-brand-text-muted {
+  color: var(--brand-text-muted);
+}
+
+.text-brand-accent-cyan {
+  color: var(--brand-accent-cyan);
+}
+
+.text-brand-accent-green {
+  color: var(--brand-accent-green);
+}
+
+.text-brand-accent-red {
+  color: var(--brand-accent-red);
+}
+
+.text-brand-accent-orange {
+  color: var(--brand-accent-orange);
+}
+
+.text-brand-accent-blue {
+  color: var(--brand-accent-blue);
+}
+
+.text-brand-accent-lime {
+  color: var(--brand-accent-lime);
 }

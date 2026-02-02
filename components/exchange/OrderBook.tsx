@@ -54,20 +54,20 @@ export default function OrderBook() {
     ];
 
     return (
-        <div className="flex flex-col h-full text-xs font-mono" style={{ backgroundColor: 'var(--brand-bg)', color: 'var(--brand-text-primary)' }}>
+        <div className="flex flex-col h-full text-xs font-mono bg-brand-bg text-brand-text-primary">
             {/* 1. ORDERBOOK SECTION (approx 29.35rem total height based on md) */}
-            <div className="flex flex-col h-[29.35rem]" style={{ borderBottom: '1px solid var(--brand-border)' }}>
+            <div className="flex flex-col h-[29.35rem] border-b border-brand-border">
                 {/* Header */}
                 <div className="flex items-center justify-between px-3 py-2 h-[2.125rem] shrink-0">
-                    <span className="font-bold text-sm font-sans" style={{ color: 'var(--brand-text-primary)' }}>Orderbook</span>
-                    <div className="flex rounded p-0.5" style={{ backgroundColor: 'var(--brand-border)' }}>
-                        <button className="px-2 py-1 text-[10px] font-bold rounded" style={{ backgroundColor: 'var(--brand-border-light)', color: 'var(--brand-text-primary)' }}>BTC</button>
-                        <button className="px-2 py-1 text-[10px] transition-colors" style={{ color: 'var(--brand-text-secondary)' }}>USD</button>
+                    <span className="font-bold text-sm font-sans text-brand-text-primary">Orderbook</span>
+                    <div className="flex rounded p-0.5 bg-brand-border">
+                        <button className="px-2 py-1 text-2xs font-bold rounded bg-brand-hover text-brand-text-primary">BTC</button>
+                        <button className="px-2 py-1 text-2xs text-brand-text-secondary transition-colors">USD</button>
                     </div>
                 </div>
 
                 {/* Column Headers */}
-                <div className="flex justify-between px-3 pb-1 text-[10px] shrink-0" style={{ color: 'var(--brand-text-secondary)' }}>
+                <div className="flex justify-between px-3 pb-1 text-2xs text-brand-text-secondary shrink-0">
                     <span>Price<br />(USDT)</span>
                     <span className="text-right">Size<br />(BTC)</span>
                     <span className="text-right">Sum<br />(BTC)</span>
@@ -77,32 +77,32 @@ export default function OrderBook() {
                 <div className="h-[12rem] overflow-y-hidden custom-scroll hover:overflow-y-scroll border-transparent border-r-[3px] hover:border-r-0">
                     <div className="min-h-full flex flex-col justify-end pb-1">
                         {asks.map((ask, i) => (
-                            <div key={i} className="flex px-3 py-[1px] relative group shrink-0 cursor-pointer transition-colors" style={{ backgroundColor: 'var(--brand-bg)' }}>
-                                <div className="absolute top-0 bottom-0 right-0 bg-[#F6465D]/15 z-0" style={{ width: `${ask.relativeSize}%` }}></div>
-                                <span className="z-10 text-[#F6465D] flex-1">{ask.price}</span>
-                                <span className="z-10 text-[#EAECEF] flex-1 text-right group-hover:text-white">{ask.size}</span>
-                                <span className="z-10 text-[#848E9C] flex-1 text-right">{ask.sum}</span>
+                            <div key={i} className="flex px-3 py-[1px] relative group shrink-0 cursor-pointer transition-colors bg-brand-bg">
+                                <div className="absolute top-0 bottom-0 right-0 z-0" style={{ backgroundColor: 'rgba(246, 70, 93, 0.10)', width: `${ask.relativeSize}%` }}></div>
+                                <span className="z-10 text-brand-accent-red flex-1">{ask.price}</span>
+                                <span className="z-10 flex-1 text-right text-brand-text-secondary group-hover:text-white">{ask.size}</span>
+                                <span className="z-10 text-brand-text-secondary flex-1 text-right">{ask.sum}</span>
                             </div>
                         ))}
                     </div>
                 </div>
 
                 {/* Spread (Fixed height) */}
-                <div className="py-0.5 px-3 border-y border-[#1E2026] flex items-center justify-between bg-[#1E2329]/50 shrink-0">
-                    <span className="text-lg font-bold text-[#0ECB81] flex items-center gap-1">
+                <div className="py-0.5 px-3 border-y flex items-center justify-between shrink-0 bg-brand-dark border-brand-border">
+                    <span className="text-lg font-bold text-brand-accent-green flex items-center gap-1">
                         87,534 <ArrowUp className="w-4 h-4" />
                     </span>
-                    <span className="text-[#EAECEF] text-[11px]">Spread 0.04%</span>
+                    <span className="text-xs text-brand-text-primary">Spread 0.04%</span>
                 </div>
 
                 {/* Bids (12rem height, hidden overflow by default, scroll on hover) */}
                 <div className="h-[12rem] overflow-y-hidden custom-scroll hover:overflow-y-scroll pt-1 border-transparent border-r-[3px] hover:border-r-0">
                     {bids.map((bid, i) => (
-                        <div key={i} className="flex px-3 py-[1px] relative hover:bg-[#1E2329] cursor-pointer group shrink-0">
-                            <div className="absolute top-0 bottom-0 right-0 bg-[#0ECB81]/15 z-0" style={{ width: `${bid.relativeSize}%` }}></div>
-                            <span className="z-10 text-[#0ECB81] flex-1">{bid.price}</span>
-                            <span className="z-10 text-[#EAECEF] flex-1 text-right group-hover:text-white">{bid.size}</span>
-                            <span className="z-10 text-[#848E9C] flex-1 text-right">{bid.sum}</span>
+                        <div key={i} className="flex px-3 py-[1px] relative cursor-pointer group shrink-0 hover:bg-brand-dark">
+                            <div className="absolute top-0 bottom-0 right-0 z-0" style={{ backgroundColor: 'rgba(14, 203, 129, 0.10)', width: `${bid.relativeSize}%` }}></div>
+                            <span className="z-10 text-brand-accent-green flex-1">{bid.price}</span>
+                            <span className="z-10 flex-1 text-right text-brand-text-secondary group-hover:text-white">{bid.size}</span>
+                            <span className="z-10 text-brand-text-secondary flex-1 text-right">{bid.sum}</span>
                         </div>
                     ))}
                 </div>
@@ -111,38 +111,34 @@ export default function OrderBook() {
             {/* 2. TRADES SECTION (12rem height) */}
             <div className="h-[12rem] flex flex-col min-h-0 mt-0">
                 {/* Header */}
-                <div className="flex items-center px-3 py-1 border-b border-[#1E2026] shrink-0">
-                    <span className="text-white font-bold text-sm font-sans">Trades</span>
+                <div className="flex items-center px-3 py-1 border-b border-brand-border shrink-0">
+                    <span className="text-brand-text-primary font-bold text-sm font-sans">Trades</span>
                 </div>
 
                 {/* Column Headers */}
-                <div className="flex justify-between px-3 py-1.5 text-[10px] text-[#848E9C] shrink-0">
+                <div className="flex justify-between px-3 py-1.5 text-2xs text-brand-text-secondary shrink-0">
                     <span className="flex-1">Price</span>
-                    <span className="flex-1 text-right">Size</span>
-                    <span className="flex-1 text-right pr-4">Time</span>
+                    <span className="flex-1 pl-4">Size</span>
+                    <span className="flex-1 pl-4">Time</span>
                 </div>
 
                 {/* Trades List (Full height of container minus headers, scrollable) */}
                 <div className="h-full overflow-y-scroll custom-scroll">
                     {trades.map((trade, i) => (
-                        <div key={i} className="flex px-3 py-[2px] hover:bg-[#1E2329] cursor-pointer group items-center shrink-0">
-                            <span className={`flex-1 ${trade.side === 'buy' ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>{trade.price}</span>
-                            <span className="flex-1 text-right text-[#EAECEF]">{trade.size}</span>
-                            <div className="flex-1 flex justify-end items-center gap-2">
-                                <span className="text-[#EAECEF]">{trade.time}</span>
-                                <ExternalLink className="w-3 h-3 text-[#0ECB81]" />
-                            </div>
+                        <div key={i} className="flex px-3 py-[3px] cursor-pointer group items-center shrink-0 hover:bg-brand-dark border-b border-brand-border">
+                            <span className={`flex-1 ${trade.side === 'buy' ? 'text-brand-accent-green' : 'text-brand-accent-red'}`}>{trade.price}</span>
+                            <span className="flex-1 pl-4 text-brand-text-secondary">{trade.size}</span>
+                            <span className="flex-1 pl-4 text-brand-text-secondary">{trade.time}</span>
+                            <ExternalLink className="w-3 h-3 text-brand-accent-cyan ml-2" />
                         </div>
                     ))}
                     {/* Repeat for visual fill */}
                     {trades.map((trade, i) => (
-                        <div key={`dup-${i}`} className="flex px-3 py-[2px] hover:bg-[#1E2329] cursor-pointer group items-center shrink-0">
-                            <span className={`flex-1 ${trade.side === 'buy' ? 'text-[#0ECB81]' : 'text-[#F6465D]'}`}>{trade.price}</span>
-                            <span className="flex-1 text-right text-[#EAECEF]">{trade.size}</span>
-                            <div className="flex-1 flex justify-end items-center gap-2">
-                                <span className="text-[#EAECEF]">{trade.time}</span>
-                                <ExternalLink className="w-3 h-3 text-[#0ECB81]" />
-                            </div>
+                        <div key={`dup-${i}`} className="flex px-3 py-[3px] cursor-pointer group items-center shrink-0 hover:bg-brand-dark border-b border-brand-border">
+                            <span className={`flex-1 ${trade.side === 'buy' ? 'text-brand-accent-green' : 'text-brand-accent-red'}`}>{trade.price}</span>
+                            <span className="flex-1 pl-4 text-brand-text-secondary">{trade.size}</span>
+                            <span className="flex-1 pl-4 text-brand-text-secondary">{trade.time}</span>
+                            <ExternalLink className="w-3 h-3 text-brand-accent-cyan ml-2" />
                         </div>
                     ))}
                 </div>

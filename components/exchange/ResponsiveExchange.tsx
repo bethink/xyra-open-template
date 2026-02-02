@@ -17,37 +17,37 @@ export default function ResponsiveExchange() {
       <Header />
 
       {/* 2. Main Content Area */}
-      <main className="flex-1 flex mt-16 overflow-hidden">
+      <main className="flex-1 flex mt-16 overflow-hidden gap-2 p-2">
         {/* MAIN WRAPPER: Ticker, Chart, Positions, OrderBook */}
-        <div className="flex-1 flex flex-col min-w-0 border-r border-brand-border">
+        <div className="flex-1 flex flex-col min-w-0 gap-2">
           {/* TOP SECTION: Ticker + Chart + OrderBook */}
-          <div className="flex flex-row w-full flex-1 min-h-0">
+          <div className="flex flex-row w-full flex-1 min-h-0 gap-2">
             {/* LEFT COLUMN: Ticker + Chart (80%) */}
-            <div className="w-[80%] flex flex-col border-r border-brand-border min-h-0">
+            <div className="w-[80%] flex flex-col gap-2 min-h-0">
               {/* Ticker Bar */}
-              <div className="shrink-0 border-b border-brand-border">
+              <div className="shrink-0 border border-brand-border rounded-lg bg-brand-bg">
                 <TickerBar />
               </div>
               {/* Chart Section with specific fixed height */}
-              <div className="h-[38.25rem] border-t border-brand-border flex-1 min-h-0 overflow-hidden">
+              <div className="h-[38.25rem] flex-1 min-h-0 overflow-hidden border border-brand-border rounded-lg bg-brand-bg">
                 <ChartSection />
               </div>
             </div>
 
             {/* MIDDLE COLUMN: Orderbook (20%) - Hidden on lg and below */}
-            <div className="w-[20%] flex flex-col bg-brand-bg hidden lg:flex border-l border-brand-border min-h-0">
+            <div className="w-[20%] flex flex-col bg-brand-bg hidden lg:flex border border-brand-border rounded-lg min-h-0 overflow-hidden">
               <OrderBook />
             </div>
           </div>
 
           {/* BOTTOM SECTION: PositionsPanel */}
-          <div className="min-h-[300px] border-t border-brand-border overflow-hidden">
+          <div className="min-h-[300px] border border-brand-border rounded-lg overflow-hidden bg-brand-bg">
             <PositionsPanel />
           </div>
         </div>
 
         {/* RIGHT COLUMN: TradeForm (20%) - Separate */}
-        <div className="w-[20%] flex flex-col bg-brand-bg hidden xl:flex border-l border-brand-border min-h-0 overflow-hidden">
+        <div className="w-[20%] flex flex-col bg-brand-bg hidden xl:flex border border-brand-border rounded-lg min-h-0 overflow-hidden">
           <TradeForm />
         </div>
       </main>

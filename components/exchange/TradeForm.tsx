@@ -49,7 +49,7 @@ export default function TradeForm() {
             const wBal = await getWalletBalance();
             setWalletBalance(wBal);
 
-            const userAddress = process.env.NEXT_PUBLIC_XYRA_USER_ADDRESS;
+            const userAddress = process.env.NEXT_PUBLIC_XYRA_USER_ADDRESS || '0x5433fda6bbc1f99d6886a3c615c876184fd2ae88b868aaf3a48b540395facbd1';
             if (userAddress) {
                 const pBal = await getProfileBalance(userAddress);
                 console.log("Profile Balance", pBal);
@@ -272,31 +272,29 @@ export default function TradeForm() {
     const activeColor = tab === 'Open' ? '#3dd2e5' : '#F6465D';
 
     return (
-        <div className="flex flex-col h-full" style={{ backgroundColor: 'var(--brand-bg)', borderLeft: '1px solid var(--brand-border)' }}>
-            {/* Header */}
-            <div className="flex items-start justify-between px-3 py-2" style={{ borderBottom: '1px solid var(--brand-border)' }}>
+        <div className="flex flex-col h-full bg-brand-bg">
+            {/* Header with wallet info */}
+            <div className="flex items-start justify-between px-3 py-2 border-b border-brand-border">
                 <div className="flex gap-4">
                     <div className="flex flex-col">
-                        <span className="text-[10px] font-medium mb-0.5" style={{ color: 'var(--brand-text-secondary)' }}>Wallet Balance</span>
-                        <span className="text-xs font-bold font-mono" style={{ color: 'var(--brand-text-primary)' }}>{Number(walletBalance).toFixed(2)} USDT</span>
+                        <span className="text-[10px] font-medium mb-0.5 text-brand-text-secondary">Wallet Balance</span>
+                        <span className="text-xs font-bold font-mono text-brand-text-primary">{Number(walletBalance).toFixed(2)} USDT</span>
                     </div>
                     <div className="flex flex-col">
-                        <span className="text-[10px] font-medium mb-0.5" style={{ color: 'var(--brand-text-secondary)' }}>Profile Balance</span>
-                        <span className="text-xs font-bold font-mono" style={{ color: 'var(--brand-text-primary)' }}>{Number(profileBalance).toFixed(2)} USDT</span>
+                        <span className="text-[10px] font-medium mb-0.5 text-brand-text-secondary">Profile Balance</span>
+                        <span className="text-xs font-bold font-mono text-brand-text-primary">{Number(profileBalance).toFixed(2)} USDT</span>
                     </div>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex gap-1.5 ml-2">
                     <button
                         onClick={() => { setTransferTab('deposit'); setIsTransferModalOpen(true); }}
-                        className="p-1.5 rounded transition-colors"
-                        style={{ backgroundColor: 'var(--brand-bg-secondary)', color: 'var(--brand-text-secondary)' }}
+                        className="p-1.5 rounded transition-colors bg-brand-bg-secondary text-brand-text-secondary hover:bg-brand-hover"
                     >
                         <Download className="w-3.5 h-3.5" />
                     </button>
                     <button
                         onClick={() => { setTransferTab('withdraw'); setIsTransferModalOpen(true); }}
-                        className="p-1.5 rounded transition-colors"
-                        style={{ backgroundColor: 'var(--brand-bg-secondary)', color: 'var(--brand-text-secondary)' }}
+                        className="p-1.5 rounded transition-colors bg-brand-bg-secondary text-brand-text-secondary hover:bg-brand-hover"
                     >
                         <Upload className="w-3.5 h-3.5" />
                     </button>
@@ -309,12 +307,10 @@ export default function TradeForm() {
                     <button
                         key={mode}
                         onClick={() => setMarginType(mode)}
-                        className="flex-1 py-1 text-[10px] font-bold rounded border transition-all"
-                        style={{
-                            backgroundColor: marginType === mode ? 'var(--brand-bg-secondary)' : 'transparent',
-                            borderColor: 'var(--brand-border-light)',
-                            color: marginType === mode ? 'var(--brand-text-primary)' : 'var(--brand-text-secondary)'
-                        }}
+                        className={`flex-1 py-1 text-[10px] font-bold rounded border transition-all ${marginType === mode
+                            ? 'bg-brand-bg-secondary border-brand-border-light text-brand-text-primary'
+                            : 'bg-transparent border-brand-border-light text-brand-text-secondary'
+                            }`}
                     >
                         {mode}
                     </button>
@@ -322,17 +318,18 @@ export default function TradeForm() {
             </div>
 
             {/* Open / Close Tabs */}
-            <div className="flex h-[32px] mb-3" style={{ borderBottom: '1px solid var(--brand-border)' }}>
+            <div className="flex h-[32px] mb-3 border-b border-brand-border">
                 {['Open', 'Close'].map((t) => (
                     <button
                         key={t}
                         onClick={() => setTab(t)}
-                        className="flex-1 text-xs font-bold transition-all relative"
-                        style={{ color: tab === t ? 'var(--brand-text-primary)' : 'var(--brand-text-secondary)' }}
+                        className={`flex-1 text-xs font-bold transition-all relative ${tab === t ? 'text-brand-text-primary' : 'text-brand-text-secondary'
+                            }`}
                     >
                         {t}
                         {tab === t && (
-                            <div className="absolute bottom-0 left-0 right-0 h-[2px]" style={{ backgroundColor: t === 'Open' ? 'var(--brand-accent-cyan)' : 'var(--brand-accent-red)' }} />
+                            <div className={`absolute bottom-0 left-0 right-0 h-[2px] ${t === 'Open' ? 'bg-brand-accent-cyan' : 'bg-brand-accent-red'
+                                }`} />
                         )}
                     </button>
                 ))}
@@ -354,9 +351,9 @@ export default function TradeForm() {
                     </button>
                     <button
                         onClick={() => setMode('limit')}
-                        className={`px-3 py-1 rounded text-[11px] font-bold transition-all ${mode === 'limit'
-                            ? 'bg-[#1E2329] text-[#3dd2e5]'
-                            : 'text-[#848E9C] hover:text-[#EAECEF]'
+                        className={`px-3 py-1 rounded text-xs font-bold transition-all ${mode === 'limit'
+                            ? 'bg-brand-dark text-brand-accent-cyan'
+                            : 'text-brand-text-secondary hover:text-brand-text-primary'
                             }`}
                     >
                         Limit
@@ -364,7 +361,7 @@ export default function TradeForm() {
                 </div>
 
                 {/* Leverage Slider */}
-                <div className="mb-4 px-3 py-2 pl-5 border border-[#2B3139] rounded-lg flex items-center justify-between bg-[#0B0E11]">
+                <div className="mb-4 px-3 py-2 pl-5 border rounded-lg flex items-center justify-between bg-brand-input" style={{ borderColor: 'var(--brand-border-light)' }}>
                     <div className="flex-1 relative h-5 flex items-center mr-4 group">
                         <input
                             type="range"
@@ -375,28 +372,28 @@ export default function TradeForm() {
                             onChange={(e) => setLeverage(Number(e.target.value))}
                             className="absolute inset-0 w-full h-full opacity-0 z-50 cursor-pointer"
                         />
-                        <div className="absolute left-0 right-0 h-[4px] bg-[#2B3139] rounded-full z-0 pointer-events-none"></div>
+                        <div className="absolute left-0 right-0 h-[4px] rounded-full z-0 pointer-events-none" style={{ backgroundColor: 'var(--brand-border)' }}></div>
                         <div
-                            className="absolute left-0 h-[4px] bg-[#3dd2e5] rounded-l-full z-0 pointer-events-none transition-all duration-75 ease-out"
+                            className="absolute left-0 h-[4px] bg-brand-accent-cyan rounded-l-full z-0 pointer-events-none transition-all duration-75 ease-out"
                             style={{ width: `${((leverage - 1) / (maxLeverage - 1)) * 100}%` }}
                         ></div>
                         {[1, Math.round(maxLeverage * 0.25), Math.round(maxLeverage * 0.5), Math.round(maxLeverage * 0.75), maxLeverage].map((tick) => (
                             <div
                                 key={tick}
-                                className={`absolute w-2.5 h-2.5 rounded-full z-10 pointer-events-none transition-colors ${leverage >= tick ? 'bg-[#3dd2e5] border-2 border-[#0B0E11]' : 'bg-[#EAECEF]'
+                                className={`absolute w-2.5 h-2.5 rounded-full z-10 pointer-events-none transition-colors ${leverage >= tick ? 'bg-brand-accent-cyan border-2 border-brand-bg' : 'bg-brand-text-secondary'
                                     }`}
                                 style={{ left: `${((tick - 1) / (maxLeverage - 1)) * 100}%`, transform: 'translateX(-50%)' }}
                             />
                         ))}
                         <div
-                            className="absolute w-6 h-6 rounded-full bg-[#3dd2e5]/30 flex items-center justify-center z-20 pointer-events-none transition-all duration-75 ease-out"
-                            style={{ left: `${((leverage - 1) / (maxLeverage - 1)) * 100}%`, transform: 'translateX(-50%)' }}
+                            className="absolute w-6 h-6 rounded-full flex items-center justify-center z-20 pointer-events-none transition-all duration-75 ease-out"
+                            style={{ backgroundColor: 'rgba(61,210,229,0.3)', left: `${((leverage - 1) / (maxLeverage - 1)) * 100}%`, transform: 'translateX(-50%)' }}
                         >
-                            <div className="w-3 h-3 bg-white rounded-full shadow-sm"></div>
+                            <div className="w-3 h-3 bg-brand-accent-cyan rounded-full shadow-sm"></div>
                         </div>
                     </div>
 
-                    <div className="w-12 h-7 bg-black border border-[#2B3139] rounded flex items-center justify-center px-1 focus-within:border-[#3dd2e5] transition-colors relative">
+                    <div className="w-12 h-7 bg-brand-input border rounded flex items-center justify-center px-1 transition-colors relative" style={{ borderColor: 'var(--brand-border-light)' }}>
                         <input
                             type="number"
                             min="1"
@@ -415,7 +412,7 @@ export default function TradeForm() {
                             onBlur={() => {
                                 if (leverage === '' || leverage < 1) setLeverage(1);
                             }}
-                            className="w-full bg-transparent text-sm text-white font-mono focus:outline-none p-0 z-10"
+                            className="w-full bg-transparent text-sm text-brand-text-primary font-mono focus:outline-none p-0 z-10"
                         />
                         <span className="absolute right-1 text-[#848E9C] text-[10px] font-bold pointer-events-none">x</span>
                     </div>
@@ -428,14 +425,14 @@ export default function TradeForm() {
                             <span>Price</span>
                             <span className="text-[#3dd2e5] font-bold cursor-pointer">Mid</span>
                         </div>
-                        <div className="bg-[#0B0E11] rounded border border-[#3dd2e5] h-8 flex items-center px-2 justify-between">
+                        <div className="bg-brand-input rounded border border-brand-accent-cyan h-8 flex items-center px-2 justify-between">
                             <input
                                 type="text"
                                 value={price}
                                 onChange={(e) => setPrice(e.target.value)}
-                                className="bg-transparent text-sm text-white font-mono focus:outline-none w-full"
+                                className="bg-transparent text-sm text-brand-text-primary font-mono focus:outline-none w-full"
                             />
-                            <span className="text-[10px] font-bold text-white">USDT</span>
+                            <span className="text-[10px] font-bold text-brand-text-primary">USDT</span>
                         </div>
                     </div>
                 )}
@@ -449,28 +446,28 @@ export default function TradeForm() {
                                 : (amountCurrency === 'APT' ? 'Size' : 'Value (USDT)')
                             }
                         </span>
-                        {tab === 'Open' && <span className="text-[#848E9C]">Avail: <span className="text-white">{Number(profileBalance).toFixed(2)} USDT</span></span>}
+                        {tab === 'Open' && <span className="text-brand-text-secondary">Avail: <span className="text-brand-text-primary">{Number(profileBalance).toFixed(2)} USDT</span></span>}
                     </div>
-                    <div className="bg-[#0B0E11] rounded border border-[#2B3139] hover:border-[#848E9C] focus-within:border-[#3dd2e5] transition-colors h-9 flex items-center px-2 justify-between">
+                    <div className="bg-brand-input rounded border hover:border-brand-text-secondary transition-colors h-9 flex items-center px-2 justify-between" style={{ borderColor: 'var(--brand-border-light)' }}>
                         <input
                             type="text"
                             placeholder="0.00"
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}
-                            className="bg-transparent text-sm text-white font-mono focus:outline-none w-full placeholder-[#474D57]"
+                            className="bg-transparent text-sm text-brand-text-primary font-mono focus:outline-none w-full placeholder-brand-text-secondary"
                         />
                         {/* Enabled currency toggle */}
                         <div
-                            className="flex items-center gap-1.5 shrink-0 p-1 rounded transition-colors cursor-pointer hover:bg-[#1E2329]"
+                            className="flex items-center gap-1.5 shrink-0 p-1 rounded transition-colors cursor-pointer hover:bg-brand-dark"
                             onClick={() => setAmountCurrency(prev => prev === 'APT' ? 'USDT' : 'APT')}
                         >
-                            <span className="text-[10px] font-bold text-white">{amountCurrency}</span>
+                            <span className="text-[10px] font-bold text-brand-text-primary">{amountCurrency}</span>
                             <ArrowLeftRight className="w-3 h-3 text-[#848E9C]" />
                         </div>
                     </div>
                 </div>
                 {/* Percentage Slider */}
-                <div className="mb-4 px-3 py-2 border border-[#2B3139] rounded-lg flex items-center justify-between bg-[#0B0E11]">
+                <div className="mb-4 px-3 py-2 border rounded-lg flex items-center justify-between bg-brand-input" style={{ borderColor: 'var(--brand-border-light)' }}>
                     <div className="flex-1 relative h-5 flex items-center mr-4 group">
                         <input
                             type="range"
@@ -481,34 +478,34 @@ export default function TradeForm() {
                             onChange={(e) => setSliderValue(Number(e.target.value))}
                             className="absolute inset-0 w-full h-full opacity-0 z-50 cursor-pointer"
                         />
-                        <div className="absolute left-0 right-0 h-[3px] bg-[#2B3139] rounded-full z-0 pointer-events-none"></div>
+                        <div className="absolute left-0 right-0 h-[3px] rounded-full z-0 pointer-events-none" style={{ backgroundColor: 'var(--brand-border)' }}></div>
                         <div
-                            className="absolute left-0 h-[3px] bg-[#3dd2e5] rounded-l-full z-0 pointer-events-none"
+                            className="absolute left-0 h-[3px] bg-brand-accent-cyan rounded-l-full z-0 pointer-events-none"
                             style={{ width: `${sliderValue}%` }}
                         ></div>
                         <div
-                            className="absolute w-3.5 h-3.5 rounded-full bg-[#EAECEF] border border-[#0B0E11] shadow-lg z-20 pointer-events-none transition-transform duration-75 ease-out group-hover:scale-110"
-                            style={{ left: `${sliderValue}%`, transform: 'translateX(-50%)' }}
+                            className="absolute w-3.5 h-3.5 rounded-full bg-brand-text-secondary border shadow-lg z-20 pointer-events-none transition-transform duration-75 ease-out group-hover:scale-110"
+                            style={{ borderColor: 'var(--brand-bg)', left: `${sliderValue}%`, transform: 'translateX(-50%)' }}
                         ></div>
                     </div>
-                    <div className="w-10 h-7 bg-[#181a1f] border border-[#2B3139] rounded text-white text-[10px] font-bold flex items-center justify-center">
+                    <div className="w-10 h-7 bg-brand-dark border text-brand-text-primary text-2xs font-bold flex items-center justify-center rounded" style={{ borderColor: 'var(--brand-border-light)' }}>
                         {sliderValue}%
                     </div>
                 </div>
 
                 {/* Buy / Sell Mock Info */}
                 <div className="flex justify-between text-[10px] font-bold mb-3">
-                    <span className="text-[#848E9C]">Buy <span className="text-white">0.00 {amountCurrency}</span></span>
-                    <span className="text-[#848E9C]">Sell <span className="text-white">0.00 {amountCurrency}</span></span>
+                    <span className="text-brand-text-secondary">Buy <span className="text-brand-text-primary">0.00 {amountCurrency}</span></span>
+                    <span className="text-brand-text-secondary">Sell <span className="text-brand-text-primary">0.00 {amountCurrency}</span></span>
                 </div>
 
                 {/* TP/SL Advanced Section */}
-                <div className="mb-4 p-3 bg-[#0B0E11] rounded-lg border border-[#2B3139]">
+                <div className="mb-4 p-3 bg-brand-input rounded-lg border" style={{ borderColor: 'var(--brand-border-light)' }}>
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2 cursor-pointer" onClick={() => setTpSlEnabled(!tpSlEnabled)}>
                             <div className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${tpSlEnabled
-                                ? 'bg-[#3dd2e5] border-[#3dd2e5]'
-                                : 'bg-[#1E2329] border-[#2B3139] hover:border-[#848E9C]'
+                                ? 'bg-brand-accent-cyan border-brand-accent-cyan'
+                                : 'bg-brand-dark border-brand-hover hover:border-brand-text-secondary'
                                 }`}>
                                 {tpSlEnabled && (
                                     <svg className="w-3 h-3 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
@@ -516,7 +513,7 @@ export default function TradeForm() {
                                     </svg>
                                 )}
                             </div>
-                            <span className="text-[11px] font-bold text-white select-none">TP/SL</span>
+                            <span className="text-[11px] font-bold text-brand-text-primary select-none">TP/SL</span>
                         </div>
 
                         {tpSlEnabled && (
@@ -541,54 +538,54 @@ export default function TradeForm() {
                         <div className="mt-3 space-y-3 animate-in fade-in slide-in-from-top-1 duration-200">
                             {/* Take Profit Row */}
                             <div className="flex gap-2">
-                                <div className="flex-1 bg-black border border-[#2B3139] rounded h-8 flex items-center px-2 gap-2">
-                                    <span className="text-[#848E9C] text-[11px]">TP</span>
+                                <div className="flex-1 bg-brand-input border rounded h-8 flex items-center px-2 gap-2" style={{ borderColor: 'var(--brand-border-light)' }}>
+                                    <span className="text-brand-text-secondary text-[11px]">TP</span>
                                     <input
                                         type="text"
                                         value={tpValue}
                                         onChange={(e) => setTpValue(e.target.value)}
-                                        className="bg-transparent flex-1 w-full text-[11px] font-mono text-white text-right focus:outline-none"
+                                        className="bg-transparent flex-1 w-full text-[11px] font-mono text-brand-text-primary text-right focus:outline-none"
                                     />
                                 </div>
-                                <div className="flex-1 bg-black border border-[#2B3139] rounded h-8 flex items-center px-2 gap-2">
+                                <div className="flex-1 bg-brand-input border rounded h-8 flex items-center px-2 gap-2" style={{ borderColor: 'var(--brand-border-light)' }}>
                                     <div className="flex-1 flex items-center justify-between gap-1">
-                                        <span className="text-[#848E9C] text-[11px]">Gain</span>
-                                        <input type="text" className="bg-transparent w-full text-[11px] font-mono text-white text-right focus:outline-none" />
+                                        <span className="text-brand-text-secondary text-[11px]">Gain</span>
+                                        <input type="text" className="bg-transparent w-full text-[11px] font-mono text-brand-text-primary text-right focus:outline-none" />
                                     </div>
-                                    <span className="text-[#848E9C] text-[11px] font-bold">%</span>
+                                    <span className="text-brand-text-secondary text-[11px] font-bold">%</span>
                                 </div>
                             </div>
 
                             {/* Expected PnL (Win) */}
                             <div className="flex justify-between text-[10px]">
-                                <span className="text-[#848E9C]">Expected PnL :</span>
-                                <span className="text-[#0ECB81] font-mono">0.00 USDT</span>
+                                <span className="text-brand-text-secondary">Expected PnL :</span>
+                                <span className="text-brand-accent-green font-mono">0.00 USDT</span>
                             </div>
 
                             {/* Stop Loss Row */}
                             <div className="flex gap-2">
-                                <div className="flex-1 bg-black border border-[#2B3139] rounded h-8 flex items-center px-2 gap-2">
-                                    <span className="text-[#848E9C] text-[11px]">SL</span>
+                                <div className="flex-1 bg-brand-input border rounded h-8 flex items-center px-2 gap-2" style={{ borderColor: 'var(--brand-border-light)' }}>
+                                    <span className="text-brand-text-secondary text-[11px]">SL</span>
                                     <input
                                         type="text"
                                         value={slValue}
                                         onChange={(e) => setSlValue(e.target.value)}
-                                        className="bg-transparent flex-1 w-full text-[11px] font-mono text-white text-right focus:outline-none"
+                                        className="bg-transparent flex-1 w-full text-[11px] font-mono text-brand-text-primary text-right focus:outline-none"
                                     />
                                 </div>
-                                <div className="flex-1 bg-black border border-[#2B3139] rounded h-8 flex items-center px-2 gap-2">
+                                <div className="flex-1 bg-brand-input border rounded h-8 flex items-center px-2 gap-2" style={{ borderColor: 'var(--brand-border-light)' }}>
                                     <div className="flex-1 flex items-center justify-between gap-1">
-                                        <span className="text-[#848E9C] text-[11px]">Loss</span>
-                                        <input type="text" className="bg-transparent w-full text-[11px] font-mono text-white text-right focus:outline-none" />
+                                        <span className="text-brand-text-secondary text-[11px]">Loss</span>
+                                        <input type="text" className="bg-transparent w-full text-[11px] font-mono text-brand-text-primary text-right focus:outline-none" />
                                     </div>
-                                    <span className="text-[#848E9C] text-[11px] font-bold">%</span>
+                                    <span className="text-brand-text-secondary text-[11px] font-bold">%</span>
                                 </div>
                             </div>
 
                             {/* Expected PnL (Loss) */}
                             <div className="flex justify-between text-[10px]">
-                                <span className="text-[#848E9C]">Expected PnL :</span>
-                                <span className="text-[#F6465D] font-mono">0.00 USDT</span>
+                                <span className="text-brand-text-secondary">Expected PnL :</span>
+                                <span className="text-brand-accent-red font-mono">0.00 USDT</span>
                             </div>
                         </div>
                     )}
@@ -599,14 +596,14 @@ export default function TradeForm() {
                     <button
                         onClick={() => handleOrder('buy')}
                         disabled={isSubmitting}
-                        className={`flex-1 bg-[#0B0E11] text-[#3dd2e5] font-bold py-3 rounded-lg text-sm transition-all border border-[#3dd2e5] border-b-[3px] hover:brightness-110 active:border-b active:translate-y-[2px] disabled:opacity-50 disabled:cursor-not-allowed`}
+                        className={`flex-1 bg-brand-input text-brand-accent-cyan font-bold py-3 rounded-lg text-sm transition-all border border-brand-accent-cyan border-b-[3px] hover:brightness-110 active:border-b active:translate-y-[2px] disabled:opacity-50 disabled:cursor-not-allowed`}
                     >
                         {isSubmitting ? 'Processing...' : (tab === 'Open' ? 'Open Long' : 'Close Short')}
                     </button>
                     <button
                         onClick={() => handleOrder('sell')}
                         disabled={isSubmitting}
-                        className={`flex-1 bg-[#0B0E11] text-[#F6465D] font-bold py-3 rounded-lg text-sm transition-all border border-[#F6465D] border-b-[3px] hover:brightness-110 active:border-b active:translate-y-[2px] disabled:opacity-50 disabled:cursor-not-allowed`}
+                        className={`flex-1 bg-brand-input text-brand-accent-red font-bold py-3 rounded-lg text-sm transition-all border border-brand-accent-red border-b-[3px] hover:brightness-110 active:border-b active:translate-y-[2px] disabled:opacity-50 disabled:cursor-not-allowed`}
                     >
                         {isSubmitting ? 'Processing...' : (tab === 'Open' ? 'Open Short' : 'Close Long')}
                     </button>
@@ -625,68 +622,68 @@ export default function TradeForm() {
                 <div className="space-y-2 text-[11px] font-medium mb-4">
                     {/* Est. Liq. Price */}
                     <div className="flex justify-between items-center">
-                        <span className="text-white">Est. Liq. Price</span>
+                        <span className="text-brand-text-primary">Est. Liq. Price</span>
                         <div className="flex items-center gap-1.5 font-mono">
-                            <span className="text-[#0ECB81] border-b border-dashed border-[#0ECB81]/40 cursor-help hover:border-solid">${summary.liqLong > 0 ? summary.liqLong.toFixed(2) : '0.00'}</span>
-                            <span className="text-[#848E9C]">/</span>
-                            <span className="text-[#F6465D] border-b border-dashed border-[#F6465D]/40 cursor-help hover:border-solid">${summary.liqShort > 0 ? summary.liqShort.toFixed(2) : '0.00'}</span>
+                            <span className="text-brand-accent-green border-b border-dashed cursor-help hover:border-solid" style={{ borderColor: 'rgba(14, 203, 129, 0.4)' }}>${summary.liqLong > 0 ? summary.liqLong.toFixed(2) : '0.00'}</span>
+                            <span className="text-brand-text-secondary">/</span>
+                            <span className="text-brand-accent-red border-b border-dashed cursor-help hover:border-solid" style={{ borderColor: 'rgba(246, 70, 93, 0.4)' }}>${summary.liqShort > 0 ? summary.liqShort.toFixed(2) : '0.00'}</span>
                         </div>
                     </div>
 
                     {/* Value */}
                     <div className="flex justify-between items-center">
-                        <span className="text-white">Value</span>
+                        <span className="text-brand-text-primary">Value</span>
                         <div className="flex items-center gap-1.5 font-mono">
-                            <span className="text-[#0ECB81] border-b border-dashed border-[#0ECB81]/40 cursor-help hover:border-solid">${summary.usdt.toFixed(2)}</span>
-                            <span className="text-[#848E9C]">/</span>
-                            <span className="text-[#F6465D] border-b border-dashed border-[#F6465D]/40 cursor-help hover:border-solid">${summary.usdt.toFixed(2)}</span>
+                            <span className="text-brand-accent-green border-b border-dashed cursor-help hover:border-solid" style={{ borderColor: 'rgba(14, 203, 129, 0.4)' }}>${summary.usdt.toFixed(2)}</span>
+                            <span className="text-brand-text-secondary">/</span>
+                            <span className="text-brand-accent-red border-b border-dashed cursor-help hover:border-solid" style={{ borderColor: 'rgba(246, 70, 93, 0.4)' }}>${summary.usdt.toFixed(2)}</span>
                         </div>
                     </div>
 
                     {/* Margin */}
                     <div className="flex justify-between items-center">
-                        <span className="text-white">Margin</span>
+                        <span className="text-brand-text-primary">Margin</span>
                         <div className="flex items-center gap-1.5 font-mono">
-                            <span className="text-[#0ECB81] border-b border-dashed border-[#0ECB81]/40 cursor-help hover:border-solid">${summary.margin.toFixed(2)}</span>
-                            <span className="text-[#848E9C]">/</span>
-                            <span className="text-[#F6465D] border-b border-dashed border-[#F6465D]/40 cursor-help hover:border-solid">${summary.margin.toFixed(2)}</span>
+                            <span className="text-brand-accent-green border-b border-dashed cursor-help hover:border-solid" style={{ borderColor: 'rgba(14, 203, 129, 0.4)' }}>${summary.margin.toFixed(2)}</span>
+                            <span className="text-brand-text-secondary">/</span>
+                            <span className="text-brand-accent-red border-b border-dashed cursor-help hover:border-solid" style={{ borderColor: 'rgba(246, 70, 93, 0.4)' }}>${summary.margin.toFixed(2)}</span>
                         </div>
                     </div>
 
                     {/* Slippage */}
                     <div className="flex justify-between items-center">
-                        <span className="text-white">Slippage</span>
+                        <span className="text-brand-text-primary">Slippage</span>
                         <div className="flex items-center gap-1.5 font-mono">
-                            <span className="text-[#0ECB81] border-b border-dashed border-[#0ECB81]/40 cursor-help hover:border-solid">0.05 %</span>
-                            <span className="text-[#848E9C]">/</span>
-                            <span className="text-[#F6465D] border-b border-dashed border-[#F6465D]/40 cursor-help hover:border-solid">0.05 %</span>
+                            <span className="text-brand-accent-green border-b border-dashed cursor-help hover:border-solid" style={{ borderColor: 'rgba(14, 203, 129, 0.4)' }}>0.05 %</span>
+                            <span className="text-brand-text-secondary">/</span>
+                            <span className="text-brand-accent-red border-b border-dashed cursor-help hover:border-solid" style={{ borderColor: 'rgba(246, 70, 93, 0.4)' }}>0.05 %</span>
                         </div>
                     </div>
 
                     {/* Estimated fees */}
                     <div className="flex justify-between items-center pt-0.5">
-                        <span className="text-white">Estimated fees</span>
-                        <span className="text-white font-bold">0.05% / Zero</span>
+                        <span className="text-brand-text-primary">Estimated fees</span>
+                        <span className="text-brand-text-primary font-bold">0.05% / Zero</span>
                     </div>
                 </div>
 
                 {/* Account Overview */}
                 <div className="space-y-2 text-[11px]">
-                    <h3 className="text-white font-bold text-xs mb-2">Account Overview</h3>
+                    <h3 className="text-brand-text-primary font-bold text-xs mb-2">Account Overview</h3>
                     <div className="flex justify-between">
-                        <span className="text-[#848E9C] border-b border-dashed border-[#848E9C]/50 cursor-pointer hover:text-white">Account Equity</span>
-                        <span className="text-white font-mono font-bold">$ 0.00 USDT</span>
+                        <span className="text-brand-text-secondary border-b border-dashed cursor-pointer hover:text-brand-text-primary" style={{ borderColor: 'rgba(132, 142, 156, 0.5)' }}>Account Equity</span>
+                        <span className="text-brand-text-primary font-mono font-bold">$ 0.00 USDT</span>
                     </div>
                     <div className="flex justify-between">
-                        <span className="text-[#848E9C] border-b border-dashed border-[#848E9C]/50 cursor-pointer hover:text-white">Balance</span>
-                        <span className="text-white font-mono font-bold">$ 0.00 USDT</span>
+                        <span className="text-brand-text-secondary border-b border-dashed cursor-pointer hover:text-brand-text-primary" style={{ borderColor: 'rgba(132, 142, 156, 0.5)' }}>Balance</span>
+                        <span className="text-brand-text-primary font-mono font-bold">$ 0.00 USDT</span>
                     </div>
                     <div className="flex justify-between">
-                        <span className="text-[#848E9C] border-b border-dashed border-[#848E9C]/50 cursor-pointer hover:text-white">Balance available to trade</span>
-                        <span className="text-white font-mono font-bold">$ 0.00 USDT</span>
+                        <span className="text-brand-text-secondary border-b border-dashed cursor-pointer hover:text-brand-text-primary" style={{ borderColor: 'rgba(132, 142, 156, 0.5)' }}>Balance available to trade</span>
+                        <span className="text-brand-text-primary font-mono font-bold">$ 0.00 USDT</span>
                     </div>
                     <div className="flex justify-between">
-                        <span className="text-[#848E9C] border-b border-dashed border-[#848E9C]/50 cursor-pointer hover:text-white">Unrealised PnL</span>
+                        <span className="text-brand-text-secondary border-b border-dashed cursor-pointer hover:text-brand-text-primary" style={{ borderColor: 'rgba(132, 142, 156, 0.5)' }}>Unrealised PnL</span>
                         <span className="text-[#0ECB81] font-mono font-bold">$ 0.00 USDT</span>
                     </div>
                 </div>

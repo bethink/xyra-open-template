@@ -236,4 +236,3 @@ For issues or questions:
 - Check Xyra Labs documentation: https://docs.xyralabs.com
 - Visit our GitHub: [repository-link]
 - Open an issue on GitHub
-# xyra-open-template

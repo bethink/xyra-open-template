@@ -1,6 +1,35 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import {
+  getPositions,
+  getOpenOrders,
+  getOrderHistory,
+  getTradeHistory,
+  getFills,
+  getMarketSymbol
+} from '@/utils/xyraApi';
+
+// Order type mappings
+const ORDER_TYPES: { [key: number]: string } = {
+  1: 'Open Long',
+  2: 'Open Short',
+  3: 'Increase Long',
+  4: 'Increase Short',
+  5: 'Decrease Long',
+  6: 'Decrease Short',
+  7: 'Close Long',
+  8: 'Close Short'
+};
+
+const getOrderTypeLabel = (type: number): string => ORDER_TYPES[type] || 'Unknown';
+
+const formatDate = (timestamp: number | string): string => {
+  if (!timestamp) return '-';
+  // If timestamp is in seconds (e.g. 174...), multiply by 1000
+  const ts = timestamp.toString().length === 10 ? Number(timestamp) * 1000 : Number(timestamp);
+  return new Date(ts).toLocaleString();
+};
 
 // Mock data for all tabs
 const MOCK_POSITIONS = [
@@ -42,40 +71,113 @@ const MOCK_DEPOSIT_HISTORY = [
 export default function PositionsPanel() {
   const tabs = ['Positions', 'Open Orders', 'Order History', 'Trade History', 'Funding History', 'Deposit/Withdraw History'];
   const [activeTab, setActiveTab] = useState('Positions');
+  const [data, setData] = useState<any>({
+    positions: [],
+    openOrders: [],
+    orderHistory: [],
+    tradeHistory: [],
+    fundingHistory: [],
+    deposits: []
+  });
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsLoading(true);
+      try {
+        const userAddress = undefined; // API functions will use USER_ADDRESS from xyraApi
+        const newData = { ...data };
+
+        switch (activeTab) {
+          case 'Positions':
+            const positions = await getPositions(userAddress);
+            newData.positions = positions;
+            break;
+          case 'Open Orders':
+            const openOrders = await getOpenOrders(userAddress);
+            newData.openOrders = openOrders;
+            break;
+          case 'Order History':
+            const orderHistory = await getOrderHistory(userAddress);
+            newData.orderHistory = orderHistory;
+            break;
+          case 'Trade History':
+            const tradeHistory = await getTradeHistory(userAddress);
+            newData.tradeHistory = tradeHistory;
+            break;
+          case 'Funding History':
+            const fills = await getFills(userAddress);
+            newData.fundingHistory = fills;
+            break;
+          default:
+            break;
+        }
+        setData(newData);
+      } catch (error) {
+        console.error("Failed to fetch panel data:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [activeTab]);
 
   const renderContent = () => {
+    if (isLoading) {
+      return (
+        <div className="flex-1 flex flex-col items-center justify-center text-brand-text-secondary min-h-[150px]">
+          <span className="text-[0.75rem] animate-pulse">Loading data...</span>
+        </div>
+      );
+    }
+
     switch (activeTab) {
       case 'Positions':
         return (
           <div className="w-full h-full overflow-auto custom-scrollbar">
             {/* Header Row */}
             <div className="grid grid-cols-10 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg-secondary sticky top-0">
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Symbol</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Size</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Value (USDT)</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Entry Price (USDT)</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Liq. Price (USDT)</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Oracle Price (USDT)</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Margin (USDT)</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Best Price (USDT)</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">PnL (USDT)</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">TP/SL</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Symbol</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Size</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Value (USDT)</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Entry Price (USDT)</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Liq. Price (USDT)</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Oracle Price (USDT)</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Margin (USDT)</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Best Price (USDT)</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">PnL (USDT)</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">TP/SL</div>
             </div>
             {/* Data Rows */}
-            {MOCK_POSITIONS.map((pos, idx) => (
-              <div key={idx} className="grid grid-cols-10 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
-                <div className="text-[0.7rem] text-brand-text-primary font-medium">{pos.symbol}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{pos.size}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{pos.value}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{pos.entryPrice}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{pos.liqPrice}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{pos.oraclePrice}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{pos.margin}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{pos.bestPrice}</div>
-                <div className="text-[0.7rem] text-brand-accent-green font-semibold">{pos.pnl}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{pos.tp_sl}</div>
+            {(!data.positions || data.positions.length === 0) ? (
+              <div className="flex-1 flex flex-col items-center justify-center text-brand-text-secondary min-h-[100px]">
+                <span className="text-[0.75rem]">No Open Positions</span>
               </div>
-            ))}
+            ) : (
+              data.positions.map((pos: any, idx: number) => (
+                <div key={idx} className="grid grid-cols-10 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
+                  <div className="text-[0.7rem] text-brand-text-primary font-medium flex flex-col gap-1">
+                    <div>{getMarketSymbol(pos.market_id)}</div>
+                    <div className={`text-[0.625rem] ${pos.trade_side ? 'text-brand-accent-green' : 'text-brand-accent-red'}`}>
+                      {pos.leverage}x • {pos.trade_side ? 'Long' : 'Short'}
+                    </div>
+                  </div>
+                  <div className="text-xs text-brand-text-primary">{pos.size}</div>
+                  <div className="text-xs text-brand-text-primary">{Number(pos.value || 0).toFixed(2)}</div>
+                  <div className="text-xs text-brand-text-primary">{Number(pos.entry_price || 0).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}</div>
+                  <div className="text-xs text-brand-text-primary">{pos.liq_price ? Number(pos.liq_price).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 }) : '-'}</div>
+                  <div className="text-xs text-brand-text-primary">{pos.oracle_price ? Number(pos.oracle_price).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 }) : '-'}</div>
+                  <div className="text-xs text-brand-text-primary">{Number(pos.margin || 0).toFixed(2)}</div>
+                  <div className="text-xs text-brand-text-primary">{Number(pos.entry_price || 0).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}</div>
+                  <div className="text-[0.7rem] font-semibold flex flex-col">
+                    <div className={`${Number(pos.pnl) >= 0 ? 'text-brand-accent-green' : 'text-brand-accent-red'}`}>{Number(pos.pnl || 0).toFixed(2)}</div>
+                    <div className={`text-[0.625rem] ${Number(pos.pnl) >= 0 ? 'text-brand-accent-green' : 'text-brand-accent-red'}`}>({pos.pnl_percentage || '0.00'}%)</div>
+                  </div>
+                  <div className="text-xs text-brand-text-primary">{pos.tp ? Number(pos.tp).toFixed(2) : '0'} / {pos.sl ? Number(pos.sl).toFixed(2) : '0'}</div>
+                </div>
+              ))
+            )}
           </div>
         );
 
@@ -83,23 +185,29 @@ export default function PositionsPanel() {
         return (
           <div className="w-full h-full overflow-auto custom-scrollbar">
             <div className="grid grid-cols-6 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg-secondary sticky top-0">
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Symbol</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Type</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Price</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Size</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Time</div>
-              <div className="text-[0.65rem] font-semibold text-brand-text-primary">Status</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Symbol</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Type</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Price</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Size</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Time</div>
+              <div className="text-2xs font-semibold text-brand-text-primary">Status</div>
             </div>
-            {MOCK_OPEN_ORDERS.map((order, idx) => (
-              <div key={idx} className="grid grid-cols-6 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
-                <div className="text-[0.7rem] text-brand-text-primary">{order.symbol}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{order.type}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{order.price}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{order.size}</div>
-                <div className="text-[0.7rem] text-brand-text-secondary">{order.time}</div>
-                <div className="text-[0.7rem] text-brand-accent-blue font-medium">{order.status}</div>
+            {(!data.openOrders || data.openOrders.length === 0) ? (
+              <div className="flex-1 flex flex-col items-center justify-center text-brand-text-secondary min-h-[100px]">
+                <span className="text-[0.75rem]">No Open Orders</span>
               </div>
-            ))}
+            ) : (
+              data.openOrders.map((order: any, idx: number) => (
+                <div key={idx} className="grid grid-cols-6 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
+                  <div className="text-xs text-brand-text-primary font-bold">{getMarketSymbol(order.market_id)}</div>
+                  <div className="text-xs text-brand-text-primary">{getOrderTypeLabel(order.order_type)}</div>
+                  <div className="text-xs text-brand-text-primary">{order.price}</div>
+                  <div className="text-xs text-brand-text-primary">{order.remaining_size} / {order.total_size}</div>
+                  <div className="text-[0.7rem] text-brand-text-secondary">-</div>
+                  <div className="text-[0.7rem] text-brand-accent-blue font-medium">Open</div>
+                </div>
+              ))
+            )}
           </div>
         );
 
@@ -114,16 +222,22 @@ export default function PositionsPanel() {
               <div className="text-[0.65rem] font-semibold text-brand-text-primary">Time</div>
               <div className="text-[0.65rem] font-semibold text-brand-text-primary">Status</div>
             </div>
-            {MOCK_ORDER_HISTORY.map((order, idx) => (
-              <div key={idx} className="grid grid-cols-6 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
-                <div className="text-[0.7rem] text-brand-text-primary">{order.symbol}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{order.type}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{order.price}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{order.size}</div>
-                <div className="text-[0.7rem] text-brand-text-secondary">{order.time}</div>
-                <div className="text-[0.7rem] text-brand-accent-green font-medium">{order.status}</div>
+            {(!data.orderHistory || data.orderHistory.length === 0) ? (
+              <div className="flex-1 flex flex-col items-center justify-center text-brand-text-secondary min-h-[100px]">
+                <span className="text-[0.75rem]">No Order History</span>
               </div>
-            ))}
+            ) : (
+              data.orderHistory.map((order: any, idx: number) => (
+                <div key={idx} className="grid grid-cols-6 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
+                  <div className="text-xs text-brand-text-primary font-bold">{getMarketSymbol(order.market_id)}</div>
+                  <div className="text-xs text-brand-text-primary">{getOrderTypeLabel(order.order_type)}</div>
+                  <div className="text-xs text-brand-text-primary">{order.price}</div>
+                  <div className="text-xs text-brand-text-primary">{order.size}</div>
+                  <div className="text-[0.7rem] text-brand-text-secondary">{formatDate(order.timestamp)}</div>
+                  <div className="text-[0.7rem] text-brand-accent-green font-medium">{order.status || 'Filled'}</div>
+                </div>
+              ))
+            )}
           </div>
         );
 
@@ -139,17 +253,23 @@ export default function PositionsPanel() {
               <div className="text-[0.65rem] font-semibold text-brand-text-primary">Size</div>
               <div className="text-[0.65rem] font-semibold text-brand-text-primary">Time</div>
             </div>
-            {MOCK_TRADE_HISTORY.map((trade, idx) => (
-              <div key={idx} className="grid grid-cols-7 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
-                <div className="text-[0.7rem] text-brand-text-primary">{trade.symbol}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{trade.side}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{trade.entry}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{trade.exit}</div>
-                <div className="text-[0.7rem] text-brand-accent-green font-semibold">{trade.pnl}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{trade.size}</div>
-                <div className="text-[0.7rem] text-brand-text-secondary">{trade.time}</div>
+            {(!data.tradeHistory || data.tradeHistory.length === 0) ? (
+              <div className="flex-1 flex flex-col items-center justify-center text-brand-text-secondary min-h-[100px]">
+                <span className="text-[0.75rem]">No Trade History</span>
               </div>
-            ))}
+            ) : (
+              data.tradeHistory.map((trade: any, idx: number) => (
+                <div key={idx} className="grid grid-cols-7 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
+                  <div className="text-xs text-brand-text-primary font-bold">{getMarketSymbol(trade.market_id)}</div>
+                  <div className="text-xs text-brand-text-primary">{trade.leverage}x</div>
+                  <div className="text-xs text-brand-text-primary">{trade.price}</div>
+                  <div className="text-xs text-brand-text-primary">-</div>
+                  <div className={`text-[0.7rem] font-semibold ${Number(trade.pnl) >= 0 ? 'text-brand-accent-green' : 'text-brand-accent-red'}`}>{trade.pnl || '0.00'}</div>
+                  <div className="text-xs text-brand-text-primary">{trade.size}</div>
+                  <div className="text-[0.7rem] text-brand-text-secondary">{formatDate(trade.timestamp)}</div>
+                </div>
+              ))
+            )}
           </div>
         );
 
@@ -163,15 +283,21 @@ export default function PositionsPanel() {
               <div className="text-[0.65rem] font-semibold text-brand-text-primary">Time</div>
               <div className="text-[0.65rem] font-semibold text-brand-text-primary">Direction</div>
             </div>
-            {MOCK_FUNDING_HISTORY.map((funding, idx) => (
-              <div key={idx} className="grid grid-cols-5 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
-                <div className="text-[0.7rem] text-brand-text-primary">{funding.symbol}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{funding.fundingRate}</div>
-                <div className="text-[0.7rem] text-brand-accent-green">{funding.payment}</div>
-                <div className="text-[0.7rem] text-brand-text-secondary">{funding.time}</div>
-                <div className="text-[0.7rem] text-brand-accent-green font-medium">{funding.direction}</div>
+            {(!data.fundingHistory || data.fundingHistory.length === 0) ? (
+              <div className="flex-1 flex flex-col items-center justify-center text-brand-text-secondary min-h-[100px]">
+                <span className="text-[0.75rem]">No Funding History</span>
               </div>
-            ))}
+            ) : (
+              data.fundingHistory.map((funding: any, idx: number) => (
+                <div key={idx} className="grid grid-cols-5 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
+                  <div className="text-xs text-brand-text-primary font-bold">{funding.symbol || 'BTC'}</div>
+                  <div className="text-xs text-brand-text-primary">{funding.rate || '0.0001'}</div>
+                  <div className="text-[0.7rem] text-brand-accent-green">{funding.payment || '0.00'}</div>
+                  <div className="text-[0.7rem] text-brand-text-secondary">{formatDate(funding.timestamp || funding.time)}</div>
+                  <div className="text-[0.7rem] text-brand-accent-green font-medium">{funding.side || 'Received'}</div>
+                </div>
+              ))
+            )}
           </div>
         );
 
@@ -188,9 +314,9 @@ export default function PositionsPanel() {
             </div>
             {MOCK_DEPOSIT_HISTORY.map((deposit, idx) => (
               <div key={idx} className="grid grid-cols-6 gap-3 px-4 py-2 border-b border-brand-border bg-brand-bg hover:bg-brand-bg-secondary/30 transition-colors">
-                <div className="text-[0.7rem] text-brand-text-primary">{deposit.type}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{deposit.amount}</div>
-                <div className="text-[0.7rem] text-brand-text-primary">{deposit.asset}</div>
+                <div className="text-xs text-brand-text-primary">{deposit.type}</div>
+                <div className="text-xs text-brand-text-primary">{deposit.amount}</div>
+                <div className="text-xs text-brand-text-primary">{deposit.asset}</div>
                 <div className="text-[0.7rem] text-brand-accent-green font-medium">{deposit.status}</div>
                 <div className="text-[0.7rem] text-brand-text-secondary">{deposit.time}</div>
                 <div className="text-[0.7rem] text-brand-accent-cyan">{deposit.txHash}</div>
@@ -205,7 +331,7 @@ export default function PositionsPanel() {
   };
 
   return (
-    <div className="w-full h-full flex flex-col bg-brand-bg border-t border-brand-border">
+    <div className="w-full h-full flex flex-col bg-brand-bg">
       {/* Tab Navigation */}
       <div className="flex gap-8 px-4 py-2 border-b border-brand-border bg-brand-bg overflow-x-auto no-scrollbar">
         {tabs.map((tab) => {
@@ -215,14 +341,12 @@ export default function PositionsPanel() {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`text-[0.75rem] font-medium whitespace-nowrap pb-2 border-b-2 transition-all ${
-                isActive
-                  ? 'text-brand-text-primary border-brand-accent-cyan'
-                  : 'text-brand-text-secondary border-transparent hover:text-brand-text-primary'
-              }`}
+              className={`text-sm font-medium whitespace-nowrap pb-2 border-b-2 transition-all ${isActive
+                ? 'text-brand-text-primary border-brand-accent-cyan'
+                : 'text-brand-text-secondary border-transparent hover:text-brand-text-primary'
+                }`}
             >
               {tab}
-              {count !== null && isActive && <span className="ml-1 text-brand-accent-cyan">{count}</span>}
             </button>
           );
         })}

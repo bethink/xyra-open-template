@@ -51,57 +51,56 @@ export default function TickerBar() {
     const [selectedPair, setSelectedPair] = useState(PAIRS[0]);
 
     // Helper component for stat items
-    const StatItem = ({ label, value, valueColor = "text-white", hasBorder = true }) => (
-        <div className={`flex flex-col justify-center px-4 h-full min-w-fit`} style={{ borderRight: hasBorder ? '1px solid var(--brand-border)' : 'none' }}>
-            <span className="text-[11px] font-medium leading-tight mb-0.5" style={{ color: 'var(--brand-text-secondary)' }}>{label}</span>
-            <span className="text-[13px] font-bold leading-tight font-mono" style={{ color: valueColor }}>{value}</span>
+    const StatItem = ({ label, value, valueColor = "text-brand-text-primary", hasBorder = true }: { label: string; value: string; valueColor?: string; hasBorder?: boolean }) => (
+        <div className={`flex flex-col justify-center px-4 h-full min-w-fit ${hasBorder ? 'border-r border-brand-border' : ''}`}>
+            <span className="text-xs font-medium leading-tight mb-0.5 text-brand-text-secondary">{label}</span>
+            <span className={`text-md font-bold leading-tight font-mono ${valueColor}`}>{value}</span>
         </div>
     );
 
-    const handleSelect = (pair) => {
+    const handleSelect = (pair: typeof PAIRS[0]) => {
         setSelectedPair(pair);
         setIsOpen(false);
     };
 
     return (
-        <div className="h-[3.125rem] min-h-[3.125rem] flex items-center w-full relative z-20" style={{ backgroundColor: 'var(--brand-bg)', borderBottom: '1px solid var(--brand-border)' }}>
+        <div className="h-[3.125rem] min-h-[3.125rem] flex items-center w-full relative z-20 bg-brand-bg">
             {/* Pair Selector Container */}
-            <div className="relative h-full z-50">
+            <div className="relative h-full z-[100]">
                 {/* Trigger */}
                 <div
                     onClick={() => setIsOpen(!isOpen)}
-                    className="flex items-center pl-4 pr-4 h-full min-w-fit cursor-pointer group transition-colors"
-                    style={{ borderRight: '1px solid var(--brand-border)' }}
+                    className="flex items-center pl-4 pr-4 h-full min-w-fit cursor-pointer group transition-colors border-r border-brand-border"
                 >
                     <div
                         className="w-7 h-7 rounded-full flex items-center justify-center text-white mr-3 transition-colors"
                         style={{ backgroundColor: selectedPair.baseColor }}
                     >
-                        <span className="font-bold text-lg shadow-sm" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.3)' }}>{selectedPair.baseContent}</span>
+                        <span className="font-bold text-lg drop-shadow-sm">{selectedPair.baseContent}</span>
                     </div>
-                    <span className="lg:min-w-[6rem] font-bold text-lg mr-2 tracking-tight group-hover:transition-colors" style={{ color: 'var(--brand-text-primary)' }}>
+                    <span className="lg:min-w-[6rem] text-2xl font-bold mr-2 tracking-tight text-brand-text-primary group-hover:transition-colors">
                         {selectedPair.slug}
                     </span>
-                    <ChevronDown className="w-4 h-4 transition-colors duration-200" style={{ color: 'var(--brand-text-secondary)', transform: isOpen ? 'rotate(180deg)' : 'none' }} />
+                    <ChevronDown className={`w-4 h-4 transition-all duration-200 text-brand-text-secondary ${isOpen ? 'rotate-180' : ''}`} />
                 </div>
 
                 {/* Dropdown Menu */}
                 {isOpen && (
                     <>
                         {/* Backdrop to close on click outside */}
-                        <div className="fixed inset-0 z-40 bg-transparent" onClick={() => setIsOpen(false)} />
+                        <div className="fixed inset-0 z-[90] bg-transparent" onClick={() => setIsOpen(false)} />
 
                         {/* Menu */}
-                        <div className="absolute top-full left-0 mt-1 w-[420px] rounded-lg shadow-2xl z-50 overflow-hidden ring-1 ring-black/50" style={{ backgroundColor: 'var(--brand-bg-secondary)', border: '1px solid var(--brand-border-light)' }}>
+                        <div className="absolute top-full left-0 mt-1 w-[420px] rounded-lg shadow-2xl z-[100] overflow-hidden ring-1 ring-black/50 bg-brand-bg-secondary border border-brand-border-light">
                             {/* Header */}
-                            <div className="flex items-center px-4 py-3" style={{ borderBottom: '1px solid var(--brand-border-light)', backgroundColor: 'var(--brand-bg-secondary)' }}>
-                                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--brand-text-secondary)' }}>Pair</span>
+                            <div className="flex items-center px-4 py-3 border-b border-brand-border-light bg-brand-bg-secondary">
+                                <span className="text-sm font-semibold uppercase tracking-wider text-brand-text-secondary">Pair</span>
                                 <div className="flex-1" />
                                 <div className="w-32 text-right">
-                                    <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--brand-text-secondary)' }}>Price / 24h</span>
+                                    <span className="text-sm font-semibold uppercase tracking-wider text-brand-text-secondary">Price / 24h</span>
                                 </div>
                                 <div className="w-24 text-right">
-                                    <span className="text-[#848E9C] text-xs font-semibold uppercase tracking-wider">Vol</span>
+                                    <span className="text-sm font-semibold uppercase tracking-wider text-brand-text-secondary">Vol</span>
                                 </div>
                             </div>
 
@@ -111,7 +110,7 @@ export default function TickerBar() {
                                     <div
                                         key={pair.id}
                                         onClick={() => handleSelect(pair)}
-                                        className="flex items-center px-4 py-3 hover:bg-[#2B3139] cursor-pointer transition-colors group border-l-2 border-transparent hover:border-[#3dd2e5]"
+                                        className="flex items-center px-4 py-3 cursor-pointer transition-colors group border-l-2 border-transparent hover:bg-brand-hover hover:border-l-brand-accent-cyan"
                                     >
                                         {/* Pair Info */}
                                         <div className="flex items-center min-w-[140px]">
@@ -121,7 +120,7 @@ export default function TickerBar() {
                                             >
                                                 <span className="font-bold text-sm shadow-sm">{pair.baseContent}</span>
                                             </div>
-                                            <span className={`text-[15px] font-bold ${selectedPair.id === pair.id ? 'text-[#3dd2e5]' : 'text-white group-hover:text-[#3dd2e5]'} transition-colors`}>
+                                            <span className={`text-lg font-bold transition-colors ${selectedPair.id === pair.id ? 'text-brand-accent-cyan' : 'text-brand-text-primary'}`}>
                                                 {pair.slug}
                                             </span>
                                         </div>
@@ -131,17 +130,17 @@ export default function TickerBar() {
 
                                         {/* Price & Change */}
                                         <div className="flex flex-col items-end w-32">
-                                            <span className="text-white text-[14px] font-mono font-medium">{pair.price}</span>
-                                            <span className={`text-[12px] font-mono ${pair.isNegative ? 'text-[#F6465D]' : 'text-[#0ECB81]'}`}>
+                                            <span className="text-base font-mono font-medium text-brand-text-primary">{pair.price}</span>
+                                            <span className={`text-sm font-mono ${pair.isNegative ? 'text-brand-accent-red' : 'text-brand-accent-green'}`}>
                                                 {pair.change}
                                             </span>
                                         </div>
 
                                         {/* Volume */}
                                         <div className="w-24 text-right pl-4">
-                                            <span className="text-[#848E9C] text-[13px] font-mono group-hover:text-white transition-colors">
+                                            <span className="text-md font-mono text-brand-text-secondary transition-colors group-hover:text-brand-text-primary">
                                                 {pair.volume}
-                                                <span className="text-[10px] text-[#5E6673] ml-1">M</span>
+                                                <span className="text-2xs text-brand-text-tertiary ml-1">M</span>
                                             </span>
                                         </div>
                                     </div>
@@ -158,7 +157,7 @@ export default function TickerBar() {
                     but purely strictly mimicking 'show that part this place' for the pair name is priority. 
                     I'll keep some static or basic mapping to make it look alive. */}
                 <StatItem label="Mark" value={`$${selectedPair.price}`} />
-                <StatItem label="24h change" value={selectedPair.change} valueColor={selectedPair.isNegative ? "text-[#F6465D]" : "text-[#0ECB81]"} />
+                <StatItem label="24h change" value={selectedPair.change} valueColor={selectedPair.isNegative ? "text-brand-accent-red" : "text-brand-accent-green"} />
                 <StatItem label="Oracle Price" value={`$${selectedPair.price.replace('.', ',')}`} /> {/* Mock variation */}
                 <StatItem label="24h volume" value={`$${selectedPair.volume}`} />
                 <StatItem label="Funding" value="0.000236 %" />

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import FundsTransferModal from '../exchange/FundsTransferModal';
+import ThemeToggle from '../ThemeToggle';
 
 export default function Header() {
     const [isTransferModalOpen, setIsTransferModalOpen] = useState(false);
@@ -34,13 +35,13 @@ export default function Header() {
     ];
 
     return (
-        <header className="h-16 flex items-center justify-between px-6 fixed top-0 left-0 right-0 z-50" style={{ backgroundColor: 'var(--brand-bg)', borderBottom: '1px solid var(--brand-border)' }}>
+        <header className="h-16 flex items-center justify-between px-6 fixed top-0 left-0 right-0 z-50 bg-brand-bg">
             {/* Left: Logo & Nav */}
             <div className="flex items-center gap-8">
                 {/* Logo */}
                 <div className="flex items-center gap-1 cursor-pointer select-none">
-                    <span className="text-2xl font-bold tracking-tight" style={{ color: 'var(--brand-accent-cyan)' }}>Xyra</span>
-                    <span className="text-2xl font-bold tracking-tight" style={{ color: 'var(--brand-text-tertiary)' }}>Labs</span>
+                    <span className="text-4xl font-bold tracking-tight text-brand-accent-cyan">Xyra</span>
+                    <span className="text-4xl font-bold tracking-tight text-brand-text-tertiary">Labs</span>
                 </div>
 
                 {/* Nav */}
@@ -49,8 +50,7 @@ export default function Header() {
                         <a
                             key={item.label}
                             href="#"
-                            className="flex items-center gap-1.5 text-sm font-bold transition-colors"
-                            style={{ color: item.active ? 'var(--brand-accent-cyan)' : 'var(--brand-text-secondary)' }}
+                            className={`flex items-center gap-1 text-md font-bold transition-colors ${item.active ? 'text-brand-accent-cyan' : 'text-brand-text-secondary'}`}
                         >
                             <item.icon className="w-4 h-4" strokeWidth={2.5} />
                             {item.label}
@@ -62,14 +62,14 @@ export default function Header() {
             {/* Right: Actions */}
             <div className="flex items-center gap-3">
                 {/* VIP Button */}
-                <button className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-bold transition-colors" style={{ backgroundColor: 'var(--brand-bg-secondary)', color: 'var(--brand-text-secondary)' }}>
+                <button className="flex items-center gap-2 px-3 py-2 text-sm font-bold rounded-lg bg-brand-secondary text-brand-text-secondary transition-colors">
                     <Star className="w-3.5 h-3.5" />
                     <span>VIP</span>
-                    <Info className="w-3.5 h-3.5" style={{ color: 'var(--brand-text-primary)' }} />
+                    <Info className="w-3.5 h-3.5 text-brand-text-primary" />
                 </button>
 
                 {/* Buy USDT */}
-                <button className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-colors" style={{ backgroundColor: 'var(--brand-bg-secondary)', color: 'var(--brand-accent-cyan)' }}>
+                <button className="flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-lg bg-brand-secondary text-brand-accent-cyan transition-colors">
                     <CreditCard className="w-4 h-4" />
                     <span>Buy USDT on Aptos</span>
                 </button>
@@ -77,24 +77,24 @@ export default function Header() {
                 {/* Deposit */}
                 <button
                     onClick={() => setIsTransferModalOpen(true)}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-colors"
-                    style={{ backgroundColor: 'var(--brand-bg-secondary)', color: 'var(--brand-accent-cyan)' }}
+                    className="flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-lg bg-brand-secondary text-brand-accent-cyan transition-colors"
                 >
                     <Download className="w-4 h-4" />
                     <span>Deposit</span>
                 </button>
 
                 {/* Sign In */}
-                <button className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-colors" style={{ backgroundColor: 'var(--brand-bg-secondary)', color: 'var(--brand-accent-cyan)' }}>
+                <button className="flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-lg bg-brand-secondary text-brand-accent-cyan transition-colors">
                     <UserCircle className="w-4 h-4" />
                     <span>Sign in</span>
                 </button>
 
                 {/* Icons */}
-                <button className="p-2 rounded-lg transition-colors" style={{ backgroundColor: 'var(--brand-bg-secondary)', color: 'var(--brand-text-secondary)' }}>
+                <button className="p-2 rounded-lg bg-brand-secondary text-brand-text-secondary transition-colors">
                     <Bell className="w-4 h-4" />
                 </button>
-                <button className="p-2 rounded-lg transition-colors" style={{ backgroundColor: 'var(--brand-bg-secondary)', color: 'var(--brand-text-secondary)' }}>
+                <ThemeToggle />
+                <button className="p-2 rounded-lg bg-brand-secondary text-brand-text-secondary transition-colors">
                     <Settings className="w-4 h-4" />
                 </button>
             </div>
